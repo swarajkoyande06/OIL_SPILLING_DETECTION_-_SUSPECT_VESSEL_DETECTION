@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import "./OilSpillDetection.css";
 
 const NAV_ITEMS = [
@@ -12,9 +13,69 @@ const NAV_ITEMS = [
 
 const OilSpillDetection = () => {
   const [dataSource, setDataSource] = useState("copernicus");
+  const [uploadedFile, setUploadedFile] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [analysisResult, setAnalysisResult] = useState(null);
   const [activeView, setActiveView] = useState("satellite");
   const [activeNav, setActiveNav] = useState("detection");
+  const [selectedRegion, setSelectedRegion] = useState("mumbai");
+  const REGIONS = {
+    mumbai: {
+      name: "Mumbai Coastal Region",
+      lat: 18.95,
+      lon: 72.90,
+      radius: 50
+    },
+    jnpa: {
+      name: "JNPA Port",
+      lat: 18.946,
+      lon: 72.947,
+      radius: 20
+    },
+    harbour: {
+      name: "Mumbai Harbour",
+      lat: 18.90,
+      lon: 72.85,
+      radius: 30
+    }
+  };
+  const [locationSearch, setLocationSearch] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const handleAnalyze = async () => {
+    if (!uploadedFile) {
+      alert("Please select a TIFF file first.");
+      return;
+    }
+    try {
+      setLoading(true);
+      const formData = new FormData();
+      formData.append(
+      "file",
+      uploadedFile
+      );
+      const response = await axios.post(
+        "http://localhost:8080/api/ai/predict",
+        formData,
+        {
+          headers: {
+            "Content-Type":
+            "multipart/form-data"
+          }
+        }
+      );
+
+      setAnalysisResult(
+        response.data
+      );
+    } catch (error) {
+      console.error(error);
+      alert(
+        "Analysis failed."
+      );
+      } finally {
+        setLoading(false);
+      }
+  };
 
   return (
     <div className={`oil-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
@@ -147,34 +208,69 @@ const OilSpillDetection = () => {
             </div>
 
             {/* AOI */}
-            <div className="aoi-section">
-              <div className="section-label">
-                <span className="section-number">2.</span>
-                AOI &amp; TIME
-              </div>
-
-              <div className="input-row">
-                <div className="fake-input">
-                  <span className="input-icon">●</span>
-                  <span>Mumbai Coast, India</span>
-                  <span className="input-close">×</span>
-                </div>
-
-                <div className="fake-input">
-                  <span className="input-icon">▤</span>
-                  <span>Latest Available</span>
-                  <span className="input-arrow">⌄</span>
-                </div>
-              </div>
+            <div className="input-row">
+              {dataSource === "copernicus" ? (
+                <>
+                  <select
+                  className="region-select"
+                  value={selectedRegion}
+                  onChange={(e) => setSelectedRegion(e.target.value)}
+                  >
+                    <option value="mumbai">Mumbai Coastal Region</option>
+                    <option value="jnpa">JNPA Port</option>
+                    <option value="harbour">Mumbai Harbour</option>
+                  </select>
+                  <input
+                  className="location-search"
+                  type="text"
+                  placeholder="Search Coastal Location..."
+                  value={locationSearch}
+                  onChange={(e) => setLocationSearch(e.target.value)}
+                  />
+                  <div className="fake-input">
+                    <span className="input-icon">📍</span>
+                    <span>{REGIONS[selectedRegion].name}</span>
+                  </div>
+                  <div className="fake-input">
+                    <span className="input-icon">◎</span>
+                    <span>
+                      {REGIONS[selectedRegion].lat},
+                      {" "}
+                      {REGIONS[selectedRegion].lon}
+                    </span>
+                  </div>
+                </>
+                ) : (
+                <>
+                  <div className="fake-input">
+                    <span className="input-icon">📄</span>
+                    <span>
+                      {uploadedFile
+                      ? uploadedFile.name
+                      : "No TIFF selected"}
+                      </span>
+                  </div>
+                  <div className="fake-input">
+                    <span className="input-icon">✓</span>
+                    <span>
+                      {uploadedFile
+                      ? "Ready for Analysis"
+                      : "Awaiting Upload"}
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
+
+          
 
             {/* FETCH / UPLOAD */}
             <div className="action-section">
               {dataSource === "copernicus" ? (
                 <>
                   <button className="primary-button">
-                    <span>⚒</span>
-                    FETCH LATEST IMAGE
+                    <span>🛰</span>
+                    FETCH LATEST SAR SCENE
                   </button>
 
                   <small>Will fetch latest Sentinel-1 data from Copernicus</small>
@@ -184,10 +280,29 @@ const OilSpillDetection = () => {
                   <label className="primary-button upload-button">
                     <span>↑</span>
                     UPLOAD SAR IMAGE
-                    <input type="file" accept=".tif,.tiff,.png,.jpg,.jpeg" />
+                    <input
+                    type="file"
+                    accept=".tif,.tiff"
+                    onChange={(e) => {
+                      if (e.target.files.length > 0) {
+                        setUploadedFile(e.target.files[0]);
+                      }
+                    }}
+                  />
                   </label>
 
-                  <small>Supported: TIFF, GeoTIFF, PNG, JPG</small>
+                  <button
+                    className="primary-button analyze-button"
+                    onClick={handleAnalyze}
+                    disabled={!uploadedFile || loading}
+                  >
+                    {loading
+                    ? "ANALYZING..."
+                    : "RUN AI DETECTION"}
+                  </button>
+                  <small>
+                    Supported: TIFF / GeoTIFF
+                  </small>
                 </>
               )}
             </div>
@@ -195,40 +310,55 @@ const OilSpillDetection = () => {
 
           {/* ================= IMAGE INFORMATION ================= */}
           <section className="info-strip">
-            <div className="info-item">
-              <span className="info-icon">●</span>
-
-              <div>
-                <label>AOI / LOCATION</label>
-                <strong>Mumbai Coast, India</strong>
-                <small>18.93° N &nbsp; 72.88° E</small>
+            {dataSource === "copernicus" ? (
+              <>
+                <div className="info-item">
+                  <div>
+                    <label>AOI / LOCATION</label>
+                    <strong>{REGIONS[selectedRegion].name}</strong>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <div>
+                    <label>SATELLITE</label>
+                    <strong>Sentinel-1 (SAR)</strong>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <div>
+                    <label>ACQUISITION DATE</label>
+                    <strong>20 Sep 2026</strong>
+                  </div>
+                </div>
+              </>
+             ) : (
+              <>
+              <div className="info-item">
+                <div>
+                  <label>FILE NAME</label>
+                  <strong>
+                    {uploadedFile?.name || "No File"}
+                    </strong>
+                </div>
               </div>
-            </div>
-
-            <div className="info-item">
-              <span className="info-icon">◆</span>
-
-              <div>
-                <label>SATELLITE</label>
-                <strong>Sentinel-1 (SAR)</strong>
-                <small>VV Polarization</small>
+              <div className="info-item">
+                <div>
+                  <label>IMAGE TYPE</label>
+                  <strong>GeoTIFF SAR</strong>
+                </div>
               </div>
-            </div>
-
-            <div className="info-item">
-              <span className="info-icon">▤</span>
-
-              <div>
-                <label>ACQUISITION DATE</label>
-                <strong>20 Sep 2026 &nbsp; 10:24 UTC</strong>
-                <small>6 days since previous observation</small>
+              <div className="info-item">
+                <div>
+                  <label>STATUS</label>
+                  <strong>
+                    {uploadedFile
+                    ? "READY"
+                    : "WAITING"}
+                  </strong>
+                </div>
               </div>
-            </div>
-
-            <div className="ready-badge">
-              <span className="status-dot online"></span>
-              DATA READY
-            </div>
+            </>
+            )}
           </section>
 
           {/* ================= MAIN WORKSPACE ================= */}
@@ -268,6 +398,12 @@ const OilSpillDetection = () => {
 
               {/* IMAGE / MAP SPLIT VIEW */}
               <div className="image-workspace">
+                {loading && (
+                  <div className="analysis-overlay">
+                    <div className="loader"></div>
+                    <p>Running U-Net inference...</p>
+                    </div>
+                  )}
                 <div className="split-view">
                   {/* SAR raw panel */}
                   <div className="pane sar-pane">
@@ -345,9 +481,8 @@ const OilSpillDetection = () => {
                   <div className="pipeline">
                     <PipelineStep
                       number="1."
-                      title="Input Image"
-                      subtitle="(SAR - 2 Channels)"
-                      type="sar"
+                      title="SAR Image"
+                      subtitle="VV + VH"
                     />
 
                     <div className="pipeline-arrow">→</div>
@@ -355,17 +490,15 @@ const OilSpillDetection = () => {
                     <PipelineStep
                       number="2."
                       title="Preprocessing"
-                      subtitle="(Noise Reduction)"
-                      type="preprocess"
+                      subtitle="Normalization"
                     />
 
                     <div className="pipeline-arrow">→</div>
 
                     <PipelineStep
                       number="3."
-                      title="AI Model"
-                      subtitle="(Segmentation)"
-                      type="ai"
+                      title="U-Net Model"
+                      subtitle="Segmentation"
                     />
 
                     <div className="pipeline-arrow">→</div>
@@ -373,25 +506,30 @@ const OilSpillDetection = () => {
                     <PipelineStep
                       number="4."
                       title="Oil Spill Mask"
-                      subtitle="(Binary Output)"
-                      type="mask"
+                      subtitle="Prediction"
+                    />
+                    <PipelineStep
+                      number="5."
+                      title="Statistics"
+                      subtitle="Area + Location"
                     />
                   </div>
                 </div>
 
                 {/* PREVIOUS */}
-                <div className="previous-panel">
-                  <div className="panel-title">PREVIOUS OBSERVATION</div>
-
-                  <div className="previous-image">
-                    <div className="previous-date">14 Sep 2026</div>
-                    <div className="previous-placeholder"></div>
-                    <span className="no-spill">NO SPILL DETECTED</span>
-                    <button className="expand-button" aria-label="Expand">
+                {dataSource === "copernicus" && ( 
+                  <div className="previous-panel"> 
+                    <div className="panel-title">PREVIOUS OBSERVATION</div>
+                    <div className="previous-image">
+                      <div className="previous-date">14 Sep 2026</div>
+                      <div className="previous-placeholder"></div>
+                      <span className="no-spill">NO SPILL DETECTED</span>
+                      <button className="expand-button" aria-label="Expand">
                       ⤢
-                    </button>
+                      </button>
+                    </div> 
                   </div>
-                </div>
+                )}
               </div>
             </div>
 
@@ -400,28 +538,81 @@ const OilSpillDetection = () => {
               {/* DETECTION STATUS */}
               <div className="data-card">
                 <div className="card-title">◫ DETECTION STATUS</div>
-
-                <div className="detection-result">
-                  <span className="check-circle">✓</span>
-                  <strong>OIL SPILL DETECTED</strong>
-                </div>
-
-                <Metric label="Confidence" value="94.2%" progress />
-                <Metric label="Spill Area" value="4.82 km²" />
-                <Metric label="Perimeter" value="18.4 km" />
-                <Metric label="Length (Max)" value="8.7 km" />
-                <Metric label="Width (Max)" value="2.1 km" />
-                <Metric label="Centroid" value="18.9312° N, 72.8841° E" />
+                {!analysisResult ? (
+                  <div className="waiting-analysis">
+                    Waiting for analysis...
+                  </div>
+                  ) : (
+                  <>
+                    <div className="detection-result">
+                      <span className="check-circle">
+                        {analysisResult.oil_detected ? "✓" : "○"}
+                      </span>
+                      <strong>
+                        {analysisResult.oil_detected
+                        ? "OIL SPILL DETECTED"
+                        : "NO OIL SPILL DETECTED"}
+                      </strong>
+                    </div>
+                  <Metric
+                    label="Oil Coverage"
+                    value={`${analysisResult.oil_percentage.toFixed(2)}%`}
+                    progress
+                  />
+                  <Metric
+                    label="Affected Area"
+                    value={`${analysisResult.oil_area_km2.toFixed(2)} km²`}
+                  
+                  />
+                  <Metric
+                    label="Scene Area"
+                    value={`${analysisResult.scene_area_km2.toFixed(2)} km²`}
+                  />
+                  <Metric
+                    label="Center"
+                    value={`${analysisResult.center_latitude.toFixed(4)}, ${analysisResult.center_longitude.toFixed(4)}`}
+                  />
+                </>
+                )}
               </div>
 
               {/* SPILL CHARACTERISTICS */}
               <div className="data-card">
-                <div className="card-title">◇ SPILL CHARACTERISTICS</div>
-
-                <DataRow label="Shape" value="Elongated" />
-                <DataRow label="Estimated Volume" value="~48,200 m³ (approx.)" />
-                <DataRow label="Age (Estimated)" value="1–3 days" />
-                <DataRow label="Type" value="Probable Crude Oil" />
+                <div className="card-title">
+                  PREDICTION SUMMARY
+                </div>
+                {!analysisResult ? (
+                  <div className="waiting-analysis">
+                    Upload a SAR image and run analysis.
+                  </div>
+                ) : (
+                <>
+                  <DataRow
+                    label="Center Latitude"
+                    value={analysisResult.center_latitude.toFixed(4)}
+                    />
+                  
+                  <DataRow
+                    label="Center Longitude"
+                    value={analysisResult.center_longitude.toFixed(4)}
+                  />
+                  
+                  <DataRow
+                    label="Oil Coverage"
+                    value={`${analysisResult.oil_percentage.toFixed(2)} %`}
+                  />
+                  
+                  <DataRow
+                    label="Affected Area"
+                    value={`${analysisResult.oil_area_km2.toFixed(2)} km²`}
+                  />
+                  
+                  <DataRow
+                    label="Scene Area"
+                    value={`${analysisResult.scene_area_km2.toFixed(2)} km²`}
+                  />
+                </>
+                )}
               </div>
 
               {/* ADDITIONAL */}
@@ -436,7 +627,7 @@ const OilSpillDetection = () => {
 
               {/* NEXT STEP */}
               <button className="ais-button">
-                PROCEED TO AIS ANALYSIS
+                DETECT SUSPECT VESSELS →
                 <span>→</span>
               </button>
             </aside>
