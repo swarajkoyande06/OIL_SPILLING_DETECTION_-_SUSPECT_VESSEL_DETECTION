@@ -1,0 +1,30 @@
+{
+    "detection_id": "20260924_124055_042155",
+    "oil_detected": true,
+    "processed_at": "2026-09-24T12:42:39.451802+00:00",
+    "satellite": "Sentinel-1",
+    "sensor": "SAR",
+    "image_width": 2048,
+    "image_height": 2048,
+    "oil_percentage": 8.127593994140625,
+    "oil_pixels": 340896,
+    "scene_area_km2": 227.71210687148448,
+    "oil_area_km2": 18.507515522017854,
+    "center_latitude": 57.11852165247014,
+    "center_longitude": 8.627272914458175,
+    "bounds": {
+        "left": 8.535285429364334,
+        "right": 8.719260399552013,
+        "bottom": 57.026534167376305,
+        "top": 57.21050913756398
+    },
+    "crs": "EPSG:4326",
+    "prediction_mask": "api_outputs\\detections\\20260924_124055_042155\\prediction.tif",
+    "source_image": "C:\\Users\\PC\\AppData\\Local\\Temp\\tmp1j289fqu\\oil-spill-17196546020922697606.tif",
+    "source_metadata": {
+        "TIFFTAG_XRESOLUTION": "1",
+        "TIFFTAG_YRESOLUTION": "1",
+        "TIFFTAG_RESOLUTIONUNIT": "1 (unitless)",
+        "AREA_OR_POINT": "Area"
+    }
+}

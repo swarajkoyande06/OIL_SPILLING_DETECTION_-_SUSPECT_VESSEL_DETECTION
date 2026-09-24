@@ -1,4 +1,8 @@
 import os
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
 import numpy as np
 import torch
 import rasterio
@@ -11,9 +15,11 @@ from model import UNet
 # ============================================================
 
 MODEL_PATH = "weights/best_unet_oil_spill.pth"
-
 PATCH_SIZE = 256
 THRESHOLD = 0.5
+
+# Every detection gets its own folder.
+OUTPUT_ROOT = Path("api_outputs/detections")
 
 
 # ============================================================
@@ -68,6 +74,9 @@ def read_image(image_path):
 
         bounds = src.bounds
 
+        # Preserve source metadata for later use.
+        tags = src.tags()
+
     print("Image shape:", image.shape)
 
     if image.shape[0] != 2:
@@ -83,7 +92,8 @@ def read_image(image_path):
         crs,
         width,
         height,
-        bounds
+        bounds,
+        tags
     )
 
 
@@ -159,7 +169,6 @@ def predict_scene(model, device, image):
 
     patches, positions = create_patches(image)
 
-    # Keep batch size small for CPU compatibility
     batch_size = 4
 
     for i in range(
@@ -238,7 +247,6 @@ def calculate_oil_statistics(
         oil_pixels / total_pixels
     ) * 100
 
-    # Pixel dimensions in map units
     pixel_width = abs(
         transform.a
     )
@@ -247,15 +255,8 @@ def calculate_oil_statistics(
         transform.e
     )
 
-    # This assumes geographic coordinates
-    # (degrees) and EPSG:4326.
     if pixel_width > 0 and pixel_height > 0:
 
-        # Approximate area using latitude
-        # correction.
-        #
-        # We use the center latitude later
-        # for a more accurate estimate.
         oil_area_degrees2 = (
             oil_pixels *
             pixel_width *
@@ -286,14 +287,6 @@ def calculate_geographic_info(
 
     height, width = prediction.shape
 
-    # Scene corner coordinates
-    top_left = transform * (0, 0)
-
-    bottom_right = transform * (
-        width,
-        height
-    )
-
     left = bounds.left
     right = bounds.right
     bottom = bounds.bottom
@@ -307,8 +300,6 @@ def calculate_geographic_info(
         left + right
     ) / 2
 
-    # Approximate dimensions in km
-    # 1 degree latitude ≈ 111.32 km
     km_per_degree_lat = 111.32
 
     km_per_degree_lon = (
@@ -344,6 +335,7 @@ def calculate_geographic_info(
         "scene_area_km2": scene_area_km2
     }
 
+
 # ============================================================
 # SAVE PREDICTION AS GEOTIFF
 # ============================================================
@@ -356,7 +348,6 @@ def save_prediction_geotiff(
 
     profile = reference_profile.copy()
 
-    # Prediction is a single-band uint8 image
     profile.update(
         dtype=rasterio.uint8,
         count=1,
@@ -380,6 +371,34 @@ def save_prediction_geotiff(
         f"{output_path}"
     )
 
+
+# ============================================================
+# SAVE DETECTION METADATA
+# ============================================================
+
+def save_detection_metadata(
+    result,
+    output_path
+):
+
+    with open(
+        output_path,
+        "w",
+        encoding="utf-8"
+    ) as f:
+
+        json.dump(
+            result,
+            f,
+            indent=4
+        )
+
+    print(
+        f"Detection metadata saved: "
+        f"{output_path}"
+    )
+
+
 # ============================================================
 # MAIN DETECTION FUNCTION
 # ============================================================
@@ -392,10 +411,35 @@ def detect_oil(image_path):
             f"Image not found: {image_path}"
         )
 
-    # Load model
+    # ========================================================
+    # UNIQUE DETECTION ID
+    # ========================================================
+
+    detection_id = datetime.now(
+        timezone.utc
+    ).strftime(
+        "%Y%m%d_%H%M%S_%f"
+    )
+
+    output_dir = (
+        OUTPUT_ROOT / detection_id
+    )
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # ========================================================
+    # LOAD MODEL
+    # ========================================================
+
     model, device = load_model()
 
-    # Read image
+    # ========================================================
+    # READ SENTINEL-1 IMAGE
+    # ========================================================
+
     (
         image,
         profile,
@@ -403,19 +447,26 @@ def detect_oil(image_path):
         crs,
         width,
         height,
-        bounds
+        bounds,
+        source_tags
     ) = read_image(
         image_path
     )
 
-    # Run U-Net
+    # ========================================================
+    # RUN U-NET
+    # ========================================================
+
     prediction = predict_scene(
         model,
         device,
         image
     )
 
-    # Oil statistics
+    # ========================================================
+    # OIL STATISTICS
+    # ========================================================
+
     (
         oil_pixels,
         oil_percentage,
@@ -425,7 +476,10 @@ def detect_oil(image_path):
         transform
     )
 
-    # Geographic information
+    # ========================================================
+    # GEOGRAPHIC INFORMATION
+    # ========================================================
+
     geo = calculate_geographic_info(
         prediction,
         transform,
@@ -433,29 +487,74 @@ def detect_oil(image_path):
         crs
     )
 
-    # Estimate oil area from percentage
+    # ========================================================
+    # ESTIMATE OIL AREA
+    # ========================================================
+
     oil_area_km2 = (
-        geo["scene_area_km2"] *
-        oil_percentage /
-        100
+        geo["scene_area_km2"]
+        * oil_percentage
+        / 100
     )
 
     oil_detected = (
         oil_pixels > 0
     )
 
-    # Save prediction mask
-    output_mask_path = "oil_spill_prediction.tif"
+    # ========================================================
+    # SAVE PREDICTION MASK
+    # ========================================================
+
+    mask_path = (
+        output_dir / "prediction.tif"
+    )
 
     save_prediction_geotiff(
         prediction,
         profile,
-        output_mask_path
+        str(mask_path)
     )
+
+    # ========================================================
+    # PROCESSING TIME
+    #
+    # This is NOT the satellite acquisition time.
+    # ========================================================
+
+    processed_at = (
+        datetime.now(
+            timezone.utc
+        ).isoformat()
+    )
+
+    # ========================================================
+    # STRUCTURED DETECTION RESULT
+    #
+    # Used by AIS, forecasting, history and frontend.
+    # ========================================================
+
     result = {
+
+        "detection_id":
+            detection_id,
 
         "oil_detected":
             bool(oil_detected),
+
+        "processed_at":
+            processed_at,
+
+        "satellite":
+            "Sentinel-1",
+
+        "sensor":
+            "SAR",
+
+        "image_width":
+            int(width),
+
+        "image_height":
+            int(height),
 
         "oil_percentage":
             float(oil_percentage),
@@ -469,7 +568,9 @@ def detect_oil(image_path):
             ),
 
         "oil_area_km2":
-            float(oil_area_km2),
+            float(
+                oil_area_km2
+            ),
 
         "center_latitude":
             float(
@@ -504,9 +605,119 @@ def detect_oil(image_path):
                 )
         },
 
+        "crs":
+            str(crs),
+
         "prediction_mask":
-            prediction
+            str(mask_path),
+
+        "source_image":
+            str(image_path),
+
+        # Keep source TIFF metadata.
+        # We can later extract the actual
+        # Sentinel-1 acquisition time if available.
+        "source_metadata":
+            source_tags
     }
+
+    # ========================================================
+    # SAVE METADATA JSON
+    # ========================================================
+
+    metadata_path = (
+        output_dir / "metadata.json"
+    )
+
+    save_detection_metadata(
+        result,
+        metadata_path
+    )
+
+    # ========================================================
+    # CONSOLE OUTPUT
+    # ========================================================
+
+    print()
+    print(
+        "======================================"
+    )
+    print(
+        "       OIL SPILL DETECTION RESULT"
+    )
+    print(
+        "======================================"
+    )
+
+    print(
+        "Detection ID:",
+        detection_id
+    )
+
+    print(
+        "Oil detected:",
+        oil_detected
+    )
+
+    print(
+        f"Oil percentage: "
+        f"{oil_percentage:.2f}%"
+    )
+
+    print(
+        "Oil pixels:",
+        oil_pixels
+    )
+
+    print(
+        f"Scene area: "
+        f"{geo['scene_area_km2']:.2f} km²"
+    )
+
+    print(
+        f"Estimated oil area: "
+        f"{oil_area_km2:.2f} km²"
+    )
+
+    print(
+        f"Center: "
+        f"{geo['center_latitude']:.6f}, "
+        f"{geo['center_longitude']:.6f}"
+    )
+
+    print()
+    print("Geographic bounds:")
+
+    print(
+        f"Left:   "
+        f"{geo['left_longitude']:.6f}"
+    )
+
+    print(
+        f"Right:  "
+        f"{geo['right_longitude']:.6f}"
+    )
+
+    print(
+        f"Bottom: "
+        f"{geo['bottom_latitude']:.6f}"
+    )
+
+    print(
+        f"Top:    "
+        f"{geo['top_latitude']:.6f}"
+    )
+
+    print()
+    print(
+        "Prediction mask:",
+        mask_path
+    )
+
+    print(
+        "Metadata:",
+        metadata_path
+    )
 
     return result
 
@@ -527,65 +738,5 @@ if __name__ == "__main__":
 
     print()
     print(
-        "======================================"
-    )
-    print(
-        "       OIL SPILL DETECTION RESULT"
-    )
-    print(
-        "======================================"
-    )
-
-    print(
-        "Oil detected:",
-        result["oil_detected"]
-    )
-
-    print(
-        f"Oil percentage: "
-        f"{result['oil_percentage']:.2f}%"
-    )
-
-    print(
-        "Oil pixels:",
-        result["oil_pixels"]
-    )
-
-    print(
-        f"Scene area: "
-        f"{result['scene_area_km2']:.2f} km²"
-    )
-
-    print(
-        f"Estimated oil area: "
-        f"{result['oil_area_km2']:.2f} km²"
-    )
-
-    print(
-        f"Center: "
-        f"{result['center_latitude']:.6f}, "
-        f"{result['center_longitude']:.6f}"
-    )
-
-    print()
-    print("Geographic bounds:")
-
-    print(
-        f"Left:   "
-        f"{result['bounds']['left']:.6f}"
-    )
-
-    print(
-        f"Right:  "
-        f"{result['bounds']['right']:.6f}"
-    )
-
-    print(
-        f"Bottom: "
-        f"{result['bounds']['bottom']:.6f}"
-    )
-
-    print(
-        f"Top:    "
-        f"{result['bounds']['top']:.6f}"
+        "Detection completed successfully."
     )
