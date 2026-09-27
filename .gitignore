@@ -5,3 +5,17 @@ __pycache__/
 *.pyc
 Frontend/node_modules/
 Backend/**/target/
+.tiff
+
+.venv/
+__pycache__/
+*.pyc
+
+*.tif
+*.tiff
+**/copernicus-downloads/
+*.pth
+*.pt
+
+
+**/api_outputs/detections/

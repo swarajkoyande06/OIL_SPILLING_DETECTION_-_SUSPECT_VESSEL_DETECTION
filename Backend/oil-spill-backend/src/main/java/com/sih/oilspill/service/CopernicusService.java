@@ -1,4 +1,8 @@
+
 package com.sih.oilspill.service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
@@ -10,6 +14,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.nio.file.Path;
 import java.util.Collections;
 
 @Service
@@ -23,15 +28,26 @@ public class CopernicusService {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
+    private final ObjectMapper objectMapper =
+            new ObjectMapper();
+
+
+    // =========================================================
+    // COPERNICUS URLs
+    // =========================================================
+
     private static final String TOKEN_URL =
             "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token";
 
     private static final String CATALOGUE_URL =
             "https://catalogue.dataspace.copernicus.eu/odata/v1/Products";
 
+    private static final String DOWNLOAD_URL =
+            "https://download.dataspace.copernicus.eu/odata/v1/Products";
+
 
     // =========================================================
-    // GET COPERNICUS ACCESS TOKEN
+    // GET ACCESS TOKEN
     // =========================================================
 
     public String getToken() {
@@ -47,12 +63,26 @@ public class CopernicusService {
             MultiValueMap<String, String> body =
                     new LinkedMultiValueMap<>();
 
-            body.add("grant_type", "client_credentials");
-            body.add("client_id", clientId.trim());
-            body.add("client_secret", clientSecret.trim());
+            body.add(
+                    "grant_type",
+                    "client_credentials"
+            );
+
+            body.add(
+                    "client_id",
+                    clientId.trim()
+            );
+
+            body.add(
+                    "client_secret",
+                    clientSecret.trim()
+            );
 
             HttpEntity<MultiValueMap<String, String>> request =
-                    new HttpEntity<>(body, headers);
+                    new HttpEntity<>(
+                            body,
+                            headers
+                    );
 
             ResponseEntity<String> response =
                     restTemplate.exchange(
@@ -62,36 +92,29 @@ public class CopernicusService {
                             String.class
                     );
 
-            String responseBody = response.getBody();
+            String responseBody =
+                    response.getBody();
 
-            if (responseBody == null || responseBody.isBlank()) {
+            if (responseBody == null ||
+                    responseBody.isBlank()) {
+
                 throw new RuntimeException(
                         "Copernicus returned an empty token response"
                 );
             }
 
-            int start =
-                    responseBody.indexOf("\"access_token\":\"");
+            JsonNode json =
+                    objectMapper.readTree(responseBody);
 
-            if (start == -1) {
+            String token =
+                    json.path("access_token").asText("");
+
+            if (token.isBlank()) {
+
                 throw new RuntimeException(
                         "access_token not found in Copernicus response"
                 );
             }
-
-            start += "\"access_token\":\"".length();
-
-            int end =
-                    responseBody.indexOf("\"", start);
-
-            if (end == -1) {
-                throw new RuntimeException(
-                        "Invalid Copernicus token response"
-                );
-            }
-
-            String token =
-                    responseBody.substring(start, end);
 
             System.out.println(
                     "Copernicus token obtained successfully."
@@ -124,12 +147,17 @@ public class CopernicusService {
     // SEARCH SENTINEL-1 SCENES
     // =========================================================
 
-    public String searchScene(double lat, double lon) {
+    public String searchScene(
+            double lat,
+            double lon
+    ) {
 
-        String token = getToken();
+        String token =
+                getToken();
+
 
         // -----------------------------------------------------
-        // Create bounding box around requested coordinates
+        // BOUNDING BOX
         // -----------------------------------------------------
 
         double minLon = lon - 0.3;
@@ -140,7 +168,7 @@ public class CopernicusService {
 
 
         // -----------------------------------------------------
-        // Create WKT polygon
+        // WKT
         // -----------------------------------------------------
 
         String wkt =
@@ -154,11 +182,17 @@ public class CopernicusService {
 
 
         // -----------------------------------------------------
-        // Copernicus OData filter
+        // FILTER
         // -----------------------------------------------------
 
         String filter =
                 "Collection/Name eq 'SENTINEL-1'"
+                        + " and "
+                        + "Attributes/OData.CSC.StringAttribute/any("
+                        + "att:att/Name eq 'productType' "
+                        + "and "
+                        + "att/OData.CSC.StringAttribute/Value eq 'IW_GRDH_1S-COG'"
+                        + ")"
                         + " and "
                         + "OData.CSC.Intersects("
                         + "Footprint,"
@@ -167,18 +201,17 @@ public class CopernicusService {
                         + "')";
 
 
-        // -----------------------------------------------------
-        // IMPORTANT:
-        //
-        // Keep URI as java.net.URI.
-        // Do NOT call toUriString().
-        // -----------------------------------------------------
-
         URI uri =
                 UriComponentsBuilder
                         .fromUriString(CATALOGUE_URL)
-                        .queryParam("$filter", filter)
-                        .queryParam("$top", 20)
+                        .queryParam(
+                                "$filter",
+                                filter
+                        )
+                        .queryParam(
+                                "$top",
+                                5
+                        )
                         .queryParam(
                                 "$orderby",
                                 "ContentDate/Start desc"
@@ -188,38 +221,38 @@ public class CopernicusService {
                         .toUri();
 
 
-        // -----------------------------------------------------
-        // Debug information
-        // -----------------------------------------------------
-
         System.out.println();
-        System.out.println("========================================");
-        System.out.println("COPERNICUS SENTINEL-1 SEARCH");
-        System.out.println("========================================");
+        System.out.println(
+                "========================================"
+        );
 
-        System.out.println("Latitude  : " + lat);
-        System.out.println("Longitude : " + lon);
+        System.out.println(
+                "COPERNICUS SENTINEL-1 SEARCH"
+        );
 
-        System.out.println("Min Lon   : " + minLon);
-        System.out.println("Min Lat   : " + minLat);
+        System.out.println(
+                "========================================"
+        );
 
-        System.out.println("Max Lon   : " + maxLon);
-        System.out.println("Max Lat   : " + maxLat);
+        System.out.println(
+                "Latitude  : " + lat
+        );
 
-        System.out.println("WKT       : " + wkt);
+        System.out.println(
+                "Longitude : " + lon
+        );
 
-        System.out.println("Filter    : " + filter);
+        System.out.println(
+                "URI       : " + uri
+        );
 
-        System.out.println("URI       : " + uri);
+        System.out.println(
+                "========================================"
+        );
 
-        System.out.println("========================================");
 
-
-        // -----------------------------------------------------
-        // HTTP headers
-        // -----------------------------------------------------
-
-        HttpHeaders headers = new HttpHeaders();
+        HttpHeaders headers =
+                new HttpHeaders();
 
         headers.setBearerAuth(token);
 
@@ -229,14 +262,9 @@ public class CopernicusService {
                 )
         );
 
-
         HttpEntity<Void> request =
                 new HttpEntity<>(headers);
 
-
-        // -----------------------------------------------------
-        // Request Copernicus catalogue
-        // -----------------------------------------------------
 
         try {
 
@@ -248,9 +276,496 @@ public class CopernicusService {
                             String.class
                     );
 
+            String responseBody =
+                    response.getBody();
+
+            if (responseBody == null ||
+                    responseBody.isBlank()) {
+
+                return "{\"value\":[]}";
+            }
+
+            return responseBody;
+
+        } catch (HttpClientErrorException e) {
+
+            return createErrorJson(
+                    e.getResponseBodyAsString()
+            );
+
+        } catch (Exception e) {
+
+            return createErrorJson(
+                    e.getMessage()
+            );
+        }
+    }
+
+
+    // =========================================================
+    // GET PRODUCT ROOT NODES
+    // =========================================================
+
+    public String listProductNodes(
+            String productId
+    ) {
+
+        if (productId == null ||
+                productId.isBlank()) {
+
+            return createErrorJson(
+                    "Product ID is empty"
+            );
+        }
+
+        String token =
+                getToken();
+
+        String url =
+                DOWNLOAD_URL
+                        + "("
+                        + productId.trim()
+                        + ")/Nodes";
+
+
+        System.out.println();
+        System.out.println(
+                "========================================"
+        );
+
+        System.out.println(
+                "COPERNICUS PRODUCT ROOT NODES"
+        );
+
+        System.out.println(
+                "========================================"
+        );
+
+        System.out.println(
+                "URL: " + url
+        );
+
+
+        return executeNodeRequest(
+                url,
+                token
+        );
+    }
+
+
+    // =========================================================
+    // GET NODES FROM COPERNICUS URI
+    // =========================================================
+
+    public String getNodesFromUri(
+            String nodeUri
+    ) {
+
+        if (nodeUri == null ||
+                nodeUri.isBlank()) {
+
+            return createErrorJson(
+                    "Node URI is empty"
+            );
+        }
+
+        String token =
+                getToken();
+
+        System.out.println();
+        System.out.println(
+                "========================================"
+        );
+
+        System.out.println(
+                "COPERNICUS NODE URI REQUEST"
+        );
+
+        System.out.println(
+                "========================================"
+        );
+
+        System.out.println(
+                "URI: " + nodeUri
+        );
+
+
+        return executeNodeRequest(
+                nodeUri.trim(),
+                token
+        );
+    }
+
+
+    // =========================================================
+    // GET CHILD NODES
+    //
+    // Product
+    //    ↓
+    // SAFE
+    //    ↓
+    // measurement / annotation / preview / support
+    // =========================================================
+
+    public String listChildNodes(
+            String productId,
+            String nodeName
+    ) {
+
+        if (productId == null ||
+                productId.isBlank()) {
+
+            return createErrorJson(
+                    "Product ID is empty"
+            );
+        }
+
+        if (nodeName == null ||
+                nodeName.isBlank()) {
+
+            return createErrorJson(
+                    "Node name is empty"
+            );
+        }
+
+        try {
+
+            String rootResponse =
+                    listProductNodes(
+                            productId.trim()
+                    );
+
+
+            String safeUri =
+                    extractFirstNodeUri(
+                            rootResponse
+                    );
+
+
+            if (safeUri.isBlank()) {
+
+                return createErrorJson(
+                        "Could not find SAFE product node URI"
+                );
+            }
+
+
+            // -------------------------------------------------
+            // SAFE ROOT
+            // -------------------------------------------------
+
+            String safeChildren =
+                    getNodesFromUri(
+                            safeUri
+                    );
+
+
+            String requestedUri =
+                    extractNodeUri(
+                            safeChildren,
+                            nodeName.trim()
+                    );
+
+
+            if (requestedUri.isBlank()) {
+
+                return createErrorJson(
+                        "Could not find node: "
+                                + nodeName
+                );
+            }
+
+
+            // -------------------------------------------------
+            // REQUEST ACTUAL NODE CONTENT
+            // -------------------------------------------------
+
+            return getNodesFromUri(
+                    requestedUri
+            );
+
+
+        } catch (Exception e) {
+
+            return createErrorJson(
+                    e.getMessage()
+            );
+        }
+    }
+
+
+    // =========================================================
+    // GET MEASUREMENT NODES
+    // =========================================================
+
+    public String listMeasurementNodes(
+            String productId
+    ) {
+
+        return listChildNodes(
+                productId,
+                "measurement"
+        );
+    }
+
+
+    // =========================================================
+    // GET ANNOTATION NODES
+    // =========================================================
+
+    public String listAnnotationNodes(
+            String productId
+    ) {
+
+        return listChildNodes(
+                productId,
+                "annotation"
+        );
+    }
+
+
+    // =========================================================
+    // GET PREVIEW NODES
+    // =========================================================
+
+    public String listPreviewNodes(
+            String productId
+    ) {
+
+        return listChildNodes(
+                productId,
+                "preview"
+        );
+    }
+
+
+    // =========================================================
+    // GET SUPPORT NODES
+    // =========================================================
+
+    public String listSupportNodes(
+            String productId
+    ) {
+
+        return listChildNodes(
+                productId,
+                "support"
+        );
+    }
+
+
+    // =========================================================
+    // DOWNLOAD MEASUREMENT
+    //
+    // TEMPORARILY DISABLED
+    //
+    // This method exists only so the controller compiles.
+    // It does NOT download anything from Copernicus.
+    //
+    // Existing Copernicus search and node APIs are untouched.
+    // =========================================================
+
+    public Path downloadMeasurement(
+            String productId,
+            String polarization
+    ) {
+
+        throw new UnsupportedOperationException(
+                "Copernicus measurement download is temporarily disabled. "
+                        + "Use the Copernicus search and node pipeline."
+        );
+    }
+
+
+    // =========================================================
+    // GET FIRST NODE URI
+    // =========================================================
+
+    public String extractFirstNodeUri(
+            String json
+    ) {
+
+        try {
+
+            JsonNode root =
+                    objectMapper.readTree(json);
+
+            JsonNode result =
+                    root.path("result");
+
+            if (!result.isArray() ||
+                    result.isEmpty()) {
+
+                return "";
+            }
+
+            return result
+                    .get(0)
+                    .path("Nodes")
+                    .path("uri")
+                    .asText("");
+
+        } catch (Exception e) {
+
+            return "";
+        }
+    }
+
+
+    // =========================================================
+    // FIND NODE URI BY NAME
+    // =========================================================
+
+    public String extractNodeUri(
+            String json,
+            String nodeName
+    ) {
+
+        try {
+
+            JsonNode root =
+                    objectMapper.readTree(json);
+
+            JsonNode result =
+                    root.path("result");
+
+            if (!result.isArray()) {
+
+                return "";
+            }
+
+
+            for (JsonNode node : result) {
+
+                String name =
+                        node.path("Name")
+                                .asText("");
+
+                if (name.equalsIgnoreCase(
+                        nodeName
+                )) {
+
+                    return node
+                            .path("Nodes")
+                            .path("uri")
+                            .asText("");
+                }
+            }
+
+            return "";
+
+        } catch (Exception e) {
+
+            return "";
+        }
+    }
+
+
+    // =========================================================
+    // EXTRACT FIRST PRODUCT ID
+    // =========================================================
+
+    public String extractFirstProductId(
+            String json
+    ) {
+
+        try {
+
+            JsonNode root =
+                    objectMapper.readTree(json);
+
+            JsonNode value =
+                    root.path("value");
+
+            if (!value.isArray() ||
+                    value.isEmpty()) {
+
+                return "";
+            }
+
+            return value
+                    .get(0)
+                    .path("Id")
+                    .asText("");
+
+        } catch (Exception e) {
+
+            return "";
+        }
+    }
+
+
+    // =========================================================
+    // EXTRACT FIRST PRODUCT NAME
+    // =========================================================
+
+    public String extractFirstProductName(
+            String json
+    ) {
+
+        try {
+
+            JsonNode root =
+                    objectMapper.readTree(json);
+
+            JsonNode value =
+                    root.path("value");
+
+            if (!value.isArray() ||
+                    value.isEmpty()) {
+
+                return "";
+            }
+
+            return value
+                    .get(0)
+                    .path("Name")
+                    .asText("");
+
+        } catch (Exception e) {
+
+            return "";
+        }
+    }
+
+
+    // =========================================================
+    // EXECUTE NODE REQUEST
+    // =========================================================
+
+    private String executeNodeRequest(
+            String url,
+            String token
+    ) {
+
+        HttpHeaders headers =
+                new HttpHeaders();
+
+        headers.setBearerAuth(token);
+
+        headers.setAccept(
+                Collections.singletonList(
+                        MediaType.APPLICATION_JSON
+                )
+        );
+
+        HttpEntity<Void> request =
+                new HttpEntity<>(headers);
+
+
+        try {
+
+            ResponseEntity<String> response =
+                    restTemplate.exchange(
+                            url,
+                            HttpMethod.GET,
+                            request,
+                            String.class
+                    );
+
 
             System.out.println(
-                    "Copernicus HTTP STATUS: "
+                    "Copernicus Nodes HTTP STATUS: "
                             + response.getStatusCode()
             );
 
@@ -262,17 +777,8 @@ public class CopernicusService {
             if (responseBody == null ||
                     responseBody.isBlank()) {
 
-                System.out.println(
-                        "Copernicus returned an empty response."
-                );
-
-                return "{\"value\":[]}";
+                return "{\"result\":[]}";
             }
-
-
-            System.out.println(
-                    "Copernicus response received successfully."
-            );
 
 
             return responseBody;
@@ -280,39 +786,43 @@ public class CopernicusService {
 
         } catch (HttpClientErrorException e) {
 
-            System.out.println();
-            System.out.println("========================================");
-            System.out.println("COPERNICUS ERROR");
-            System.out.println("========================================");
-
             System.out.println(
-                    "HTTP STATUS: "
+                    "Copernicus Nodes HTTP ERROR: "
                             + e.getStatusCode()
             );
 
             System.out.println(
-                    "ERROR BODY: "
-                            + e.getResponseBodyAsString()
+                    e.getResponseBodyAsString()
             );
 
 
-            return "{\"error\":\""
-                    + escapeJson(
-                            e.getResponseBodyAsString()
-                    )
-                    + "\"}";
+            return createErrorJson(
+                    e.getResponseBodyAsString()
+            );
 
 
         } catch (Exception e) {
 
             e.printStackTrace();
 
-            return "{\"error\":\""
-                    + escapeJson(
-                            e.getMessage()
-                    )
-                    + "\"}";
+            return createErrorJson(
+                    e.getMessage()
+            );
         }
+    }
+
+
+    // =========================================================
+    // ERROR JSON
+    // =========================================================
+
+    private String createErrorJson(
+            String message
+    ) {
+
+        return "{\"error\":\""
+                + escapeJson(message)
+                + "\"}";
     }
 
 
@@ -320,14 +830,35 @@ public class CopernicusService {
     // ESCAPE JSON
     // =========================================================
 
-    private String escapeJson(String value) {
+    private String escapeJson(
+            String value
+    ) {
 
         if (value == null) {
-            return "";
+
+            return "Unknown error";
         }
 
         return value
-                .replace("\\", "\\\\")
-                .replace("\"", "\\\"");
+                .replace(
+                        "\\",
+                        "\\\\"
+                )
+                .replace(
+                        "\"",
+                        "\\\""
+                )
+                .replace(
+                        "\n",
+                        "\\n"
+                )
+                .replace(
+                        "\r",
+                        "\\r"
+                )
+                .replace(
+                        "\t",
+                        "\\t"
+                );
     }
 }

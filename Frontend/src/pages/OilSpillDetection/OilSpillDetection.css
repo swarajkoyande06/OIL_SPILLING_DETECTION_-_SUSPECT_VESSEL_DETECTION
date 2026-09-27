@@ -1,6 +1,7 @@
 /* =========================================================
    ABYSS - OIL SPILL DETECTION
-   RESPONSIVE SATELLITE INTELLIGENCE WORKSPACE
+   SATELLITE INTELLIGENCE WORKSPACE
+   CLEAN RESPONSIVE VERSION
    ========================================================= */
 
 :root {
@@ -73,13 +74,12 @@ button {
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-
   background: var(--abyss-bg);
 }
 
 
 /* =========================================================
-   TOP NAVIGATION
+   TOP BAR
    ========================================================= */
 
 .oil-topbar {
@@ -99,9 +99,9 @@ button {
 
   padding: 0 18px;
 
-  border-bottom: 1px solid var(--abyss-border);
-
   background: rgba(3, 15, 24, 0.97);
+
+  border-bottom: 1px solid var(--abyss-border);
 
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -110,9 +110,7 @@ button {
 .topbar-left {
   display: flex;
   align-items: center;
-
   gap: 13px;
-
   min-width: 0;
 }
 
@@ -137,17 +135,12 @@ button {
   background: transparent;
   color: var(--text-soft);
 
-  transition:
-    background .18s ease,
-    border-color .18s ease,
-    color .18s ease;
+  transition: .18s ease;
 }
 
 .sidebar-toggle:hover {
   border-color: var(--abyss-border);
-
   background: #071b27;
-
   color: var(--cyan-bright);
 }
 
@@ -158,7 +151,6 @@ button {
   height: 1.5px;
 
   background: currentColor;
-
   border-radius: 2px;
 }
 
@@ -170,9 +162,7 @@ button {
 .brand {
   display: flex;
   align-items: center;
-
   gap: 12px;
-
   min-width: 0;
 }
 
@@ -201,7 +191,6 @@ button {
   font-weight: 700;
 
   line-height: 1;
-
   letter-spacing: 3.5px;
 }
 
@@ -224,7 +213,6 @@ button {
 .system-status {
   display: flex;
   align-items: center;
-
   gap: 24px;
 
   color: var(--text-soft);
@@ -250,7 +238,6 @@ button {
 
 .status-dot.online {
   background: var(--green);
-
   box-shadow: 0 0 7px rgba(32, 217, 154, .65);
 }
 
@@ -296,15 +283,12 @@ button {
 
   background: #03101a;
 
-  transition:
-    width .22s ease,
-    padding .22s ease;
+  transition: width .22s ease, padding .22s ease;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-
   gap: 5px;
 }
 
@@ -314,7 +298,6 @@ button {
 
   display: flex;
   align-items: center;
-
   gap: 10px;
 
   padding: 9px 12px;
@@ -323,14 +306,12 @@ button {
   border-radius: 6px;
 
   background: transparent;
-
   color: var(--text-soft);
 
   font-size: 12px;
   font-weight: 500;
 
   text-align: left;
-
   white-space: nowrap;
 
   transition: .18s ease;
@@ -351,19 +332,16 @@ button {
     );
 
   border-color: var(--abyss-border-bright);
-
   border-left: 2px solid var(--cyan);
 }
 
 .sidebar-icon {
   width: 18px;
-
   flex: 0 0 18px;
 
   color: var(--cyan);
 
   font-size: 13px;
-
   text-align: center;
 }
 
@@ -373,15 +351,12 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 
-  transition:
-    opacity .15s ease,
-    width .15s ease;
+  transition: opacity .15s ease, width .15s ease;
 }
 
 .sidebar-footer {
   display: flex;
   align-items: flex-start;
-
   gap: 10px;
 
   padding: 12px;
@@ -397,13 +372,10 @@ button {
 
   letter-spacing: .6px;
   line-height: 1.6;
-
-  transition: opacity .15s ease;
 }
 
 .sidebar-footer-icon {
   flex-shrink: 0;
-
   font-size: 15px;
 }
 
@@ -414,7 +386,6 @@ button {
 
 .sidebar-collapsed .oil-sidebar {
   width: var(--sidebar-collapsed);
-
   padding-left: 8px;
   padding-right: 8px;
 }
@@ -425,22 +396,18 @@ button {
 
 .sidebar-collapsed .sidebar-link {
   justify-content: center;
-
   padding-left: 6px;
   padding-right: 6px;
 }
 
 .sidebar-collapsed .sidebar-label {
   width: 0;
-
   opacity: 0;
-
   pointer-events: none;
 }
 
 .sidebar-collapsed .sidebar-footer {
   justify-content: center;
-
   padding: 10px 5px;
 }
 
@@ -454,10 +421,12 @@ button {
    ========================================================= */
 
 .oil-page {
+  position: relative;
+  z-index: 1;
+
   min-width: 0;
 
   margin-left: var(--sidebar-expanded);
-
   padding-top: var(--topbar-height);
 
   color: var(--text);
@@ -467,12 +436,11 @@ button {
 
 
 /* =========================================================
-   MAIN CONTENT
+   MAIN
    ========================================================= */
 
 .oil-main {
   width: calc(100% - 24px);
-
   max-width: 1700px;
 
   margin: 12px auto 24px;
@@ -496,13 +464,11 @@ button {
 .page-title {
   display: flex;
   align-items: center;
-
   gap: 10px;
 
   color: var(--cyan);
 
   font-size: clamp(17px, 1.2vw, 22px);
-
   font-weight: 700;
 
   letter-spacing: .5px;
@@ -549,7 +515,6 @@ button {
 .section-label {
   display: flex;
   align-items: center;
-
   gap: 6px;
 
   margin-bottom: 9px;
@@ -558,21 +523,17 @@ button {
 
   font-size: 10px;
   font-weight: 600;
-
   letter-spacing: 1px;
 }
 
 .section-number {
   color: var(--cyan);
-
   font-family: monospace;
 }
 
 .source-options {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   gap: 10px;
 }
 
@@ -582,7 +543,6 @@ button {
 
   display: flex;
   align-items: center;
-
   gap: 10px;
 
   padding: 9px;
@@ -590,7 +550,6 @@ button {
   border: 1px solid var(--abyss-border);
 
   background: #061925;
-
   color: var(--text);
 
   text-align: left;
@@ -627,13 +586,11 @@ button {
   border: 1px solid var(--abyss-border-bright);
 
   color: var(--cyan);
-
   font-size: 15px;
 }
 
 .source-card strong {
   display: block;
-
   font-size: 11px;
   font-weight: 600;
 }
@@ -644,7 +601,6 @@ button {
   margin-top: 4px;
 
   color: var(--text-muted);
-
   font-size: 9px;
 }
 
@@ -660,7 +616,6 @@ button {
 .input-row {
   display: flex;
   flex-direction: column;
-
   gap: 8px;
 }
 
@@ -675,7 +630,6 @@ button {
   border: 1px solid var(--abyss-border);
 
   background: #061923;
-
   color: var(--text);
 
   font-size: 10px;
@@ -684,14 +638,12 @@ button {
 .fake-input {
   display: flex;
   align-items: center;
-
   gap: 9px;
 }
 
 .region-select:focus,
 .location-search:focus {
   outline: none;
-
   border-color: var(--cyan);
 }
 
@@ -706,13 +658,12 @@ button {
 .input-close,
 .input-arrow {
   margin-left: auto;
-
   color: var(--text-muted);
 }
 
 
 /* =========================================================
-   ACTION SECTION
+   ACTION
    ========================================================= */
 
 .action-section {
@@ -720,7 +671,6 @@ button {
   flex-direction: column;
 
   justify-content: center;
-
   gap: 8px;
 }
 
@@ -731,18 +681,15 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-
   gap: 10px;
 
   border: 1px solid var(--cyan);
 
   background: var(--cyan);
-
   color: #031016;
 
   font-size: 10px;
   font-weight: 800;
-
   letter-spacing: .7px;
 
   transition: .2s ease;
@@ -750,7 +697,6 @@ button {
 
 .primary-button:hover {
   background: var(--cyan-bright);
-
   box-shadow: 0 0 18px rgba(53, 197, 209, .2);
 }
 
@@ -758,9 +704,7 @@ button {
   color: var(--text-muted);
 
   font-size: 8px;
-
   line-height: 1.5;
-
   text-align: center;
 }
 
@@ -791,7 +735,6 @@ button {
   align-items: center;
 
   border: 1px solid var(--abyss-border);
-
   border-top: 0;
 
   background: #061721;
@@ -803,7 +746,6 @@ button {
 
   display: flex;
   align-items: center;
-
   gap: 10px;
 
   padding: 8px 12px;
@@ -813,19 +755,14 @@ button {
 
 .info-icon {
   flex-shrink: 0;
-
   color: var(--cyan);
-
   font-size: 15px;
 }
 
 .info-item label {
   display: block;
-
   color: var(--text-muted);
-
   font-size: 8px;
-
   letter-spacing: 1px;
 }
 
@@ -846,14 +783,12 @@ button {
   margin-top: 3px;
 
   color: var(--text-muted);
-
   font-size: 8px;
 }
 
 .ready-badge {
   display: flex;
   align-items: center;
-
   gap: 7px;
 
   padding: 0 14px;
@@ -861,9 +796,7 @@ button {
   color: var(--green);
 
   font-size: 9px;
-
   letter-spacing: .8px;
-
   white-space: nowrap;
 }
 
@@ -874,6 +807,7 @@ button {
 
 .workspace {
   width: 100%;
+  min-width: 0;
 
   display: grid;
 
@@ -890,13 +824,12 @@ button {
 
 .workspace-left {
   width: 100%;
-
   min-width: 0;
 }
 
 
 /* =========================================================
-   TABS
+   VIEW TABS
    ========================================================= */
 
 .view-tabs {
@@ -916,15 +849,12 @@ button {
   flex: 1;
 
   border: 0;
-
   border-right: 1px solid var(--abyss-border);
 
   background: transparent;
-
   color: var(--text-soft);
 
   font-size: clamp(8px, .65vw, 10px);
-
   letter-spacing: .5px;
 
   transition: .18s ease;
@@ -940,77 +870,309 @@ button {
 
 .view-tabs button.active {
   background: var(--cyan);
-
   color: #031017;
-
   font-weight: 700;
 }
 
 
 /* =========================================================
-   IMAGE WORKSPACE
+   IMAGE / MAP WORKSPACE
    ========================================================= */
 
 .image-workspace {
-  width: 100%;
+  position: relative;
 
+  width: 100%;
   min-width: 0;
 
   overflow: hidden;
 
   border: 1px solid var(--abyss-border);
-
   border-top: 0;
 
   background: #020d14;
 }
 
+/*
+  The two image/map panes always share the same height.
+  This gives the satellite imagery a predictable workspace.
+*/
 .split-view {
   width: 100%;
-
   min-width: 0;
 
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
+  align-items: stretch;
 }
 
 .pane {
   position: relative;
 
   width: 100%;
-
   min-width: 0;
-
-  /*
-    IMPORTANT:
-    Height now scales with the viewport.
-
-    Small laptop:
-    ~300-390px
-
-    Normal desktop:
-    ~400-520px
-
-    Large monitor:
-    ~500-600px
-  */
+  min-height: 0;
 
   height: clamp(
-    300px,
+    360px,
     calc(100vh - 430px),
-    600px
+    560px
   );
 
   overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   background: #020b10;
 }
 
 .sar-pane {
   border-right: 1px solid var(--abyss-border);
+}
+
+
+/* =========================================================
+   IMAGE CONTAINER
+   ========================================================= */
+
+.real-image-container {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #020b10;
+}
+
+
+/*
+  IMPORTANT:
+  The raw SAR image and mask use contain.
+
+  This means the complete image remains visible
+  instead of being cropped.
+*/
+
+.real-sar-image,
+.real-mask-overlay {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: center center;
+}
+
+.real-sar-image {
+  z-index: 1;
+}
+
+.real-mask-overlay {
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MAP
+   ========================================================= */
+
+.geo-map-wrapper {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #071016;
+
+  z-index: 0;
+}
+
+.abyss-leaflet-map {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: #071016;
+
+  font-family: inherit;
+}
+
+
+/*
+  Dark ABYSS satellite/map tiles.
+*/
+
+.abyss-leaflet-map .leaflet-tile {
+  filter:
+    invert(1)
+    hue-rotate(180deg)
+    brightness(.85)
+    contrast(.9)
+    saturate(.7);
+}
+
+
+/*
+  Do NOT force width/height on leaflet-image-layer.
+
+  Leaflet calculates the image size from geographic
+  coordinates. Forcing 100% can break alignment.
+*/
+
+.abyss-leaflet-map .leaflet-image-layer {
+  opacity: 1 !important;
+}
+
+
+/*
+  Keep imagery inside the map viewport.
+*/
+
+.abyss-leaflet-map .leaflet-container,
+.abyss-leaflet-map .leaflet-map-pane,
+.abyss-leaflet-map .leaflet-pane {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =========================================================
+   MAP CONTROLS
+   ========================================================= */
+
+.abyss-leaflet-map .leaflet-control-zoom {
+  display: none;
+}
+
+.custom-map-controls {
+  position: absolute;
+
+  right: 14px;
+  top: 48px;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.custom-map-controls button {
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid rgba(57, 213, 207, .35);
+  border-radius: 4px;
+
+  background: rgba(4, 15, 22, .9);
+  color: #b9ffff;
+
+  font-size: 20px;
+
+  backdrop-filter: blur(8px);
+
+  transition: .15s ease;
+}
+
+.custom-map-controls button:hover {
+  background: rgba(15, 42, 49, .95);
+  border-color: rgba(57, 213, 207, .8);
+}
+
+
+/* =========================================================
+   MAP LABEL
+   ========================================================= */
+
+.leaflet-map-label {
+  position: absolute;
+
+  left: 14px;
+  top: 14px;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 7px 10px;
+
+  background: rgba(3, 13, 19, .9);
+
+  border: 1px solid rgba(57, 213, 207, .35);
+
+  color: #d9ffff;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: .08em;
+
+  backdrop-filter: blur(8px);
+}
+
+.map-label-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #38d8d0;
+
+  box-shadow: 0 0 10px rgba(56, 216, 208, .8);
+}
+
+
+/* =========================================================
+   COORDINATE LABEL
+   ========================================================= */
+
+.leaflet-coordinate-label {
+  position: absolute;
+
+  left: 14px;
+  bottom: 14px;
+
+  z-index: 1000;
+
+  padding: 6px 9px;
+
+  background: rgba(3, 13, 19, .88);
+
+  border: 1px solid rgba(57, 213, 207, .3);
+
+  color: #a7d9d8;
+
+  font-size: 10px;
+  font-family: monospace;
+
+  letter-spacing: .04em;
+
+  backdrop-filter: blur(8px);
 }
 
 
@@ -1027,110 +1189,51 @@ button {
   left: 10px;
 
   display: flex;
-
-  gap: 8px;
+  align-items: center;
+  gap: 7px;
 
   padding: 7px 10px;
 
-  background: rgba(2, 13, 20, .88);
+  background: rgba(3, 13, 19, .92);
 
-  border: 1px solid var(--abyss-border);
+  border: 1px solid var(--abyss-border-bright);
 
-  color: var(--text);
+  color: #d9ffff;
 
-  font-size: 9px;
+  font-size: 10px;
+  font-weight: 700;
 
-  pointer-events: none;
+  letter-spacing: .7px;
+
+  backdrop-filter: blur(8px);
+}
+
+.image-label::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+
+  background: var(--cyan);
+
+  box-shadow: 0 0 8px rgba(53, 197, 209, .7);
 }
 
 
 /* =========================================================
-   REAL SAR / AI IMAGE CONTAINER
-   ========================================================= */
-
-.real-image-container {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  min-width: 0;
-  min-height: 0;
-
-  overflow: hidden;
-
-  background: #020b10;
-}
-
-
-/*
-  REAL SAR IMAGE
-
-  contain = entire satellite image stays visible.
-  It will never stretch or crop.
-*/
-
-.real-sar-image {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: contain;
-
-  object-position: center center;
-
-  background: #020b10;
-}
-
-
-/*
-  AI MASK
-
-  Same dimensions + same object-fit as SAR image.
-
-  This is important because the AI overlay
-  must remain aligned with the satellite image.
-*/
-
-.real-mask-overlay {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: contain;
-
-  object-position: center center;
-
-  pointer-events: none;
-
-  z-index: 5;
-}
-
-
-/* =========================================================
-   TIFF PLACEHOLDER
+   TIFF / EMPTY STATE
    ========================================================= */
 
 .tiff-placeholder,
 .image-placeholder {
   position: absolute;
-
   inset: 0;
 
   display: flex;
-
   flex-direction: column;
 
   align-items: center;
@@ -1154,64 +1257,23 @@ button {
 
 .tiff-placeholder strong {
   color: var(--text);
-
   font-size: 13px;
 }
 
 .tiff-placeholder span {
   color: var(--cyan);
-
   font-size: 9px;
-
   letter-spacing: .7px;
 }
 
 .image-placeholder span {
   font-size: 15px;
-
   letter-spacing: 2px;
 }
 
 .image-placeholder small {
   font-size: 11px;
-
   opacity: .7;
-}
-
-
-/* =========================================================
-   MAP CONTROLS
-   ========================================================= */
-
-.real-image-container .map-controls {
-  position: absolute;
-
-  z-index: 30;
-
-  right: 14px;
-  top: 70px;
-
-  display: flex;
-  flex-direction: column;
-}
-
-.map-controls button {
-  width: 30px;
-  height: 30px;
-
-  border: 1px solid var(--abyss-border);
-
-  background: rgba(3, 16, 24, .9);
-
-  color: var(--cyan);
-
-  transition: .15s ease;
-}
-
-.map-controls button:hover {
-  background: var(--cyan);
-
-  color: var(--abyss-bg);
 }
 
 
@@ -1267,7 +1329,7 @@ button {
 
 
 /* =========================================================
-   NORTH + SCALE
+   NORTH / SCALE
    ========================================================= */
 
 .real-image-container .north-indicator {
@@ -1283,7 +1345,6 @@ button {
   align-items: center;
 
   color: var(--cyan);
-
   font-size: 10px;
 }
 
@@ -1297,11 +1358,9 @@ button {
 
   display: flex;
   align-items: center;
-
   gap: 8px;
 
   color: var(--text-muted);
-
   font-size: 8px;
 }
 
@@ -1316,85 +1375,20 @@ button {
 
 
 /* =========================================================
-   MAP PLACEHOLDER / OLD MAP ELEMENTS
-   ========================================================= */
-
-.sar-canvas,
-.map-grid {
-  position: absolute;
-
-  inset: 0;
-
-  overflow: hidden;
-}
-
-.sar-canvas {
-  background: #26363c;
-}
-
-.map-grid {
-  background:
-    linear-gradient(
-      rgba(31, 113, 130, .07) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(31, 113, 130, .07) 1px,
-      transparent 1px
-    ),
-    #03121b;
-
-  background-size: 50px 50px;
-}
-
-
-/* =========================================================
-   NO-SPILL MAP
-   ========================================================= */
-
-.no-spill-map {
-  position: absolute;
-
-  left: 50%;
-  top: 50%;
-
-  z-index: 10;
-
-  transform: translate(-50%, -50%);
-
-  padding: 8px 12px;
-
-  border: 1px solid var(--abyss-border-bright);
-
-  background: rgba(2, 13, 20, .88);
-
-  color: var(--green);
-
-  font-size: 9px;
-
-  letter-spacing: .6px;
-}
-
-
-/* =========================================================
    RIGHT PANEL
    ========================================================= */
 
 .right-panel {
   width: 100%;
-
   min-width: 0;
 
   display: flex;
   flex-direction: column;
-
   gap: 10px;
 }
 
 .data-card {
   width: 100%;
-
   min-width: 0;
 
   padding: 13px;
@@ -1412,7 +1406,6 @@ button {
   color: var(--cyan);
 
   font-size: 9px;
-
   font-weight: 600;
 
   letter-spacing: .8px;
@@ -1421,7 +1414,6 @@ button {
 .detection-result {
   display: flex;
   align-items: center;
-
   gap: 9px;
 
   margin-bottom: 15px;
@@ -1445,7 +1437,6 @@ button {
   place-items: center;
 
   border: 1px solid var(--green);
-
   border-radius: 50%;
 }
 
@@ -1544,7 +1535,6 @@ button {
   border: 1px solid var(--cyan);
 
   background: transparent;
-
   color: var(--cyan);
 
   font-size: 9px;
@@ -1557,78 +1547,173 @@ button {
 
 .ais-button:hover {
   background: var(--cyan);
-
   color: var(--abyss-bg);
 }
 
 
 /* =========================================================
-   BOTTOM GRID
+   DETECTION PIPELINE
    ========================================================= */
 
 .bottom-grid {
+  width: 100%;
+
   display: grid;
 
   grid-template-columns:
-    minmax(0, 1fr)
-    minmax(220px, .45fr);
+    minmax(0, 1.45fr)
+    minmax(240px, .55fr);
 
   gap: 10px;
 
   margin-top: 10px;
+
+  align-items: start;
 }
 
-.pipeline-panel,
-.previous-panel {
+
+/*
+  IMPORTANT:
+  Explicitly reset heading sizes here.
+  This prevents global h1/h2/h3 rules from making
+  "DETECTION PIPELINE" oversized.
+*/
+
+.pipeline-panel {
   min-width: 0;
 
-  padding: 12px;
+  padding: 13px 14px;
 
   border: 1px solid var(--abyss-border);
 
-  background: #061721;
-}
-
-.panel-title {
-  margin-bottom: 12px;
-
-  color: var(--cyan);
-
-  font-size: 9px;
-
-  letter-spacing: .8px;
-}
-
-.pipeline {
-  display: flex;
-  align-items: flex-start;
-
-  justify-content: space-between;
-
-  gap: 7px;
-}
-
-.pipeline-step {
-  min-width: 0;
-
-  flex: 1;
-}
-
-.pipeline-image {
-  width: 100%;
-  height: clamp(55px, 5vw, 82px);
-
-  margin-bottom: 8px;
-
-  border: 1px solid var(--abyss-border-bright);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 23, 33, .98),
+      rgba(3, 15, 22, .98)
+    );
 
   overflow: hidden;
 }
 
+.pipeline-panel .panel-title,
+.pipeline-panel h1,
+.pipeline-panel h2,
+.pipeline-panel h3,
+.pipeline-panel h4 {
+  margin: 0 0 4px !important;
+
+  padding: 0 !important;
+
+  color: var(--cyan) !important;
+
+  font-size: 10px !important;
+  font-weight: 700 !important;
+
+  line-height: 1.3 !important;
+
+  letter-spacing: 1px !important;
+
+  text-transform: uppercase;
+}
+
+.pipeline-panel > p,
+.pipeline-panel .panel-description {
+  margin: 0 0 11px !important;
+
+  color: var(--text-muted) !important;
+
+  font-size: 8px !important;
+
+  line-height: 1.45 !important;
+
+  letter-spacing: .25px;
+}
+
+
+/* =========================================================
+   PIPELINE STAGES
+   ========================================================= */
+
+.pipeline {
+  width: 100%;
+
+  display: flex;
+  align-items: stretch;
+
+  gap: 6px;
+
+  min-width: 0;
+}
+
+.pipeline-step {
+  min-width: 0;
+  flex: 1;
+
+  padding: 8px;
+
+  border: 1px solid var(--abyss-border);
+
+  background: #04131c;
+
+  transition:
+    border-color .18s ease,
+    background .18s ease,
+    transform .18s ease;
+}
+
+.pipeline-step:hover {
+  border-color: var(--abyss-border-bright);
+
+  background: #061a25;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   PIPELINE THUMBNAIL
+   ========================================================= */
+
+.pipeline-image {
+  position: relative;
+
+  width: 100%;
+  height: 58px;
+
+  margin-bottom: 7px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--abyss-border-bright);
+
+  background: #020b10;
+}
+
+.pipeline-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  /*
+    Contain prevents important SAR information
+    from being cropped in the pipeline preview.
+  */
+  object-fit: contain;
+  object-position: center;
+
+  background: #020b10;
+}
+
+
+/* =========================================================
+   PIPELINE TEXT
+   ========================================================= */
+
 .step-caption {
   display: flex;
   flex-direction: column;
-
   gap: 2px;
 }
 
@@ -1637,29 +1722,95 @@ button {
 
   font-family: monospace;
 
-  font-size: 8px;
+  font-size: 7px;
+  letter-spacing: .5px;
 }
 
 .pipeline-step strong {
-  font-size: 9px;
+  display: block;
 
-  font-weight: 500;
+  color: var(--text);
+
+  font-size: 8px;
+  font-weight: 600;
+
+  line-height: 1.25;
 }
 
 .pipeline-step span {
+  display: block;
+
+  color: var(--text-muted);
+
+  font-size: 6.5px;
+
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   PIPELINE ARROW
+   ========================================================= */
+
+.pipeline-arrow {
+  flex: 0 0 16px;
+
+  align-self: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--cyan);
+
+  font-size: 12px;
+
+  opacity: .8;
+}
+
+
+/* =========================================================
+   PIPELINE STATUS
+   ========================================================= */
+
+.pipeline-status {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 9px;
+  padding-top: 8px;
+
+  border-top: 1px solid var(--abyss-border);
+
   color: var(--text-muted);
 
   font-size: 7px;
 }
 
-.pipeline-arrow {
-  align-self: center;
+.pipeline-status strong {
+  color: var(--green);
 
-  margin-top: 30px;
+  font-size: 7px;
 
-  color: var(--cyan);
+  letter-spacing: .5px;
+}
 
-  font-size: 16px;
+.pipeline-status-dot {
+  width: 5px;
+  height: 5px;
+
+  margin-right: 5px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  box-shadow: 0 0 7px rgba(32, 217, 154, .65);
 }
 
 
@@ -1681,7 +1832,6 @@ button {
 
 .previous-placeholder {
   position: absolute;
-
   inset: 0;
 
   background:
@@ -1710,7 +1860,6 @@ button {
   color: var(--text-soft);
 
   font-family: monospace;
-
   font-size: 7px;
 }
 
@@ -1756,7 +1905,6 @@ button {
 
 .expand-button:hover {
   background: var(--cyan);
-
   color: var(--abyss-bg);
 }
 
@@ -1795,7 +1943,6 @@ button {
   color: var(--text-muted);
 
   font-size: 8px;
-
   letter-spacing: .5px;
 }
 
@@ -1807,29 +1954,93 @@ button {
   margin-left: auto;
 
   display: flex;
-
   gap: 20px;
 }
 
 .footer-status span {
   display: flex;
   align-items: center;
-
   gap: 6px;
 }
 
 
 /* =========================================================
-   =========================================================
-   RESPONSIVE SYSTEM
-   =========================================================
+   MAP EMPTY STATE
    ========================================================= */
+
+.geo-map-empty {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(31, 92, 96, .18),
+      transparent 55%
+    ),
+    #071016;
+
+  color: #9eb6b8;
+
+  text-align: center;
+
+  gap: 7px;
+}
+
+.geo-map-empty-icon {
+  font-size: 30px;
+  color: #39d5cf;
+  opacity: .8;
+}
+
+.geo-map-empty strong {
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.geo-map-empty span {
+  font-size: 10px;
+  opacity: .65;
+}
 
 
 /* =========================================================
-   LARGE DESKTOP
-   1600px+
+   LEAFLET
    ========================================================= */
+
+.abyss-leaflet-map .leaflet-control-attribution {
+  background: rgba(3, 13, 19, .75) !important;
+
+  color: #8da8aa !important;
+
+  font-size: 8px;
+}
+
+.abyss-leaflet-map .leaflet-control-attribution a {
+  color: #78c9c7 !important;
+}
+
+.abyss-leaflet-map .leaflet-marker-icon {
+  filter:
+    drop-shadow(
+      0 0 5px rgba(42, 230, 220, .8)
+    );
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   LARGE DESKTOP
+   --------------------------------------------------------- */
 
 @media (min-width: 1600px) {
 
@@ -1839,7 +2050,6 @@ button {
 
   .oil-main {
     width: calc(100% - 32px);
-
     max-width: 1800px;
   }
 
@@ -1851,12 +2061,8 @@ button {
     height: clamp(
       420px,
       calc(100vh - 420px),
-      650px
+      620px
     );
-  }
-
-  .right-panel {
-    gap: 12px;
   }
 
   .data-card {
@@ -1865,10 +2071,9 @@ button {
 }
 
 
-/* =========================================================
+/* ---------------------------------------------------------
    ULTRA WIDE
-   1900px+
-   ========================================================= */
+   --------------------------------------------------------- */
 
 @media (min-width: 1900px) {
 
@@ -1878,7 +2083,6 @@ button {
 
   .oil-main {
     width: calc(100% - 40px);
-
     max-width: 1900px;
   }
 
@@ -1886,29 +2090,26 @@ button {
     height: clamp(
       450px,
       calc(100vh - 400px),
-      700px
+      680px
     );
   }
 }
 
 
-/* =========================================================
+/* ---------------------------------------------------------
    LAPTOP
-   901px - 1366px
-   ========================================================= */
+   --------------------------------------------------------- */
 
 @media (max-width: 1366px) and (min-width: 901px) {
 
   :root {
     --sidebar-expanded: 190px;
     --sidebar-collapsed: 64px;
-
     --right-panel-width: 250px;
   }
 
   .oil-topbar {
     height: 62px;
-
     padding: 0 13px;
   }
 
@@ -1922,7 +2123,6 @@ button {
 
   .oil-main {
     width: calc(100% - 16px);
-
     margin-top: 9px;
   }
 
@@ -1936,7 +2136,6 @@ button {
 
   .system-status {
     gap: 12px;
-
     font-size: 9px;
   }
 
@@ -1953,7 +2152,6 @@ button {
 
   .source-card {
     min-height: 52px;
-
     padding: 8px;
   }
 
@@ -1977,15 +2175,11 @@ button {
     gap: 8px;
   }
 
-  /*
-    Instead of fixed 300/390px,
-    workspace follows viewport.
-  */
   .pane {
     height: clamp(
-      280px,
-      calc(100vh - 430px),
-      430px
+      320px,
+      calc(100vh - 400px),
+      460px
     );
   }
 
@@ -2009,20 +2203,34 @@ button {
   .ais-button {
     min-height: 38px;
   }
+
+  /* Keep pipeline compact on laptop */
+  .pipeline-panel {
+    padding: 11px;
+  }
+
+  .pipeline-panel h1,
+  .pipeline-panel h2,
+  .pipeline-panel h3,
+  .pipeline-panel h4 {
+    font-size: 9px !important;
+  }
+
+  .pipeline-image {
+    height: 52px;
+  }
 }
 
 
-/* =========================================================
+/* ---------------------------------------------------------
    VERY SMALL LAPTOP
-   1024px - 1100px
-   ========================================================= */
+   --------------------------------------------------------- */
 
 @media (max-width: 1100px) and (min-width: 901px) {
 
   :root {
     --sidebar-expanded: 165px;
     --sidebar-collapsed: 60px;
-
     --right-panel-width: 220px;
   }
 
@@ -2050,9 +2258,9 @@ button {
 
   .pane {
     height: clamp(
-      270px,
-      calc(100vh - 450px),
-      350px
+      300px,
+      calc(100vh - 390px),
+      390px
     );
   }
 
@@ -2076,13 +2284,37 @@ button {
   .data-row {
     font-size: 7px;
   }
+
+  .pipeline {
+    gap: 4px;
+  }
+
+  .pipeline-step {
+    padding: 6px;
+  }
+
+  .pipeline-image {
+    height: 46px;
+  }
+
+  .pipeline-step strong {
+    font-size: 7px;
+  }
+
+  .pipeline-step span {
+    font-size: 6px;
+  }
+
+  .pipeline-arrow {
+    width: 12px;
+    font-size: 10px;
+  }
 }
 
 
-/* =========================================================
+/* ---------------------------------------------------------
    TABLET
-   <= 900px
-   ========================================================= */
+   --------------------------------------------------------- */
 
 @media (max-width: 900px) {
 
@@ -2107,26 +2339,22 @@ button {
     bottom: auto;
 
     width: 100%;
-
     height: auto;
 
     padding: 6px 8px;
 
     border-right: 0;
-
     border-bottom: 1px solid var(--abyss-border);
   }
 
   .oil-page,
   .sidebar-collapsed .oil-page {
     margin-left: 0;
-
     padding-top: 0;
   }
 
   .sidebar-nav {
     flex-direction: row;
-
     overflow-x: auto;
 
     scrollbar-width: thin;
@@ -2145,9 +2373,7 @@ button {
 
   .sidebar-collapsed .sidebar-label {
     width: auto;
-
     opacity: 1;
-
     pointer-events: auto;
   }
 
@@ -2169,7 +2395,6 @@ button {
 
   .oil-main {
     width: calc(100% - 16px);
-
     margin-top: 10px;
   }
 
@@ -2219,10 +2444,9 @@ button {
 }
 
 
-/* =========================================================
+/* ---------------------------------------------------------
    SMALL TABLET
-   <= 700px
-   ========================================================= */
+   --------------------------------------------------------- */
 
 @media (max-width: 700px) {
 
@@ -2232,7 +2456,6 @@ button {
 
   .action-section {
     grid-column: auto;
-
     display: flex;
   }
 
@@ -2246,7 +2469,6 @@ button {
 
   .info-item {
     border-right: 0;
-
     border-bottom: 1px solid var(--abyss-border);
   }
 
@@ -2264,7 +2486,6 @@ button {
 
   .sar-pane {
     border-right: 0;
-
     border-bottom: 1px solid var(--abyss-border);
   }
 
@@ -2289,17 +2510,17 @@ button {
   }
 
   .pipeline-arrow {
-    margin-top: 0;
+    width: 100%;
+    margin: 0;
 
     transform: rotate(90deg);
   }
 }
 
 
-/* =========================================================
+/* ---------------------------------------------------------
    PHONE
-   <= 550px
-   ========================================================= */
+   --------------------------------------------------------- */
 
 @media (max-width: 550px) {
 
@@ -2322,7 +2543,6 @@ button {
 
   .brand-name {
     font-size: 16px;
-
     letter-spacing: 2.5px;
   }
 
@@ -2337,7 +2557,6 @@ button {
 
   .view-tabs button {
     min-width: 105px;
-
     flex: 0 0 auto;
   }
 
@@ -2358,9 +2577,14 @@ button {
     font-size: 8px;
   }
 
-  .real-image-container .map-controls {
+  .custom-map-controls {
     right: 8px;
-    top: 55px;
+    top: 40px;
+  }
+
+  .custom-map-controls button {
+    width: 28px;
+    height: 28px;
   }
 
   .real-image-container .spill-marker {
@@ -2371,15 +2595,22 @@ button {
 
     white-space: normal;
   }
+
+  .leaflet-map-label {
+    font-size: 8px;
+    padding: 5px 7px;
+  }
+
+  .leaflet-coordinate-label {
+    font-size: 8px;
+  }
 }
 
 
 /* =========================================================
-   SAFETY
+   FINAL SAFETY / SIZING
    ========================================================= */
 
-.oil-shell,
-.oil-page,
 .oil-main,
 .workspace,
 .workspace-left,
@@ -2387,47 +2618,1440 @@ button {
 .image-workspace,
 .split-view,
 .pane,
-.real-image-container {
+.real-image-container,
+.geo-map-wrapper,
+.abyss-leaflet-map {
   max-width: 100%;
-
   min-width: 0;
 }
 
 
-/* =========================================================
-   IMPORTANT IMAGE RULE
-   ========================================================= */
-
 /*
-  DO NOT change this to object-fit: cover.
-
-  contain keeps the entire GeoTIFF visible and prevents
-  distortion/cropping when the workspace changes size.
+  Prevent any image from physically escaping
+  the map workspace.
 */
 
-.real-sar-image,
-.real-mask-overlay {
-  width: 100%;
-  height: 100%;
+.real-image-container img {
+  max-width: 100%;
+}
 
-  object-fit: contain;
-  object-position: center;
+.abyss-leaflet-map img {
+  max-width: none;
+}
+
+
+/*
+  Leaflet attribution stays inside the workspace.
+*/
+
+.abyss-leaflet-map .leaflet-control-attribution {
+  max-width: calc(100% - 10px);
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 
 /* =========================================================
-   OPTIONAL: IF YOU WANT THE SAR IMAGE TO FILL THE PANEL
+   ABYSS - DETECTION PIPELINE / IMAGE WORKSPACE FINAL FIX
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   PIPELINE CONTAINER
+   --------------------------------------------------------- */
+
+.bottom-grid {
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+
+  gap: 10px;
+  margin-top: 10px;
+
+  align-items: start;
+}
+
+.pipeline-panel {
+  width: 100%;
+  min-width: 0;
+
+  padding: 16px;
+
+  border: 1px solid var(--abyss-border);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 23, 33, 0.98),
+      rgba(3, 15, 22, 0.98)
+    );
+
+  overflow: hidden;
+
+  /* IMPORTANT:
+     Pipeline now reacts to its own width,
+     not the browser viewport width.
+  */
+  container-type: inline-size;
+  container-name: pipeline-panel;
+}
+
+
+/* ---------------------------------------------------------
+   PIPELINE HEADER
+   --------------------------------------------------------- */
+
+.pipeline-panel .panel-title,
+.pipeline-panel h2,
+.pipeline-panel h3 {
+  width: 100%;
+
+  margin: 0 0 6px;
+
+  color: var(--cyan);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.3;
+  letter-spacing: 1px;
+
+  text-align: center;
+
+  text-transform: uppercase;
+}
+
+.pipeline-panel > p,
+.pipeline-panel .panel-description {
+  width: 100%;
+
+  margin: 0 0 16px;
+
+  color: var(--text-soft);
+
+  font-size: 9px;
+  line-height: 1.5;
+
+  text-align: center;
+
+  letter-spacing: 0.25px;
+}
+
+
+/* ---------------------------------------------------------
+   PIPELINE ROW
+   --------------------------------------------------------- */
+
+.pipeline {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: row;
+
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 6px;
+}
+
+
+/* ---------------------------------------------------------
+   PIPELINE STEP CARD
+   --------------------------------------------------------- */
+
+.pipeline-step {
+  min-width: 0;
+  flex: 1 1 0;
+
+  padding: 9px;
+
+  border: 1px solid var(--abyss-border);
+
+  background:
+    linear-gradient(
+      180deg,
+      #061923,
+      #04131c
+    );
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+.pipeline-step:hover {
+  border-color: var(--abyss-border-bright);
+
+  background:
+    linear-gradient(
+      180deg,
+      #081e2a,
+      #051821
+    );
+
+  transform: translateY(-2px);
+}
+
+
+/* ---------------------------------------------------------
+   PIPELINE IMAGE
+   --------------------------------------------------------- */
+
+.pipeline-image {
+  position: relative;
+
+  width: 100%;
+  height: 70px;
+
+  margin-bottom: 8px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--abyss-border-bright);
+
+  background: #020b10;
+}
+
+.pipeline-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  max-width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   PIPELINE TEXT
+   --------------------------------------------------------- */
+
+.step-caption {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.step-number {
+  color: var(--cyan);
+
+  font-family: monospace;
+
+  font-size: 7px;
+
+  letter-spacing: 0.5px;
+}
+
+.pipeline-step strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 9px;
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  white-space: normal;
+}
+
+.pipeline-step span {
+  display: block;
+
+  color: var(--text-muted);
+
+  font-size: 7px;
+
+  line-height: 1.35;
+
+  white-space: normal;
+}
+
+
+/* ---------------------------------------------------------
+   ARROW
+   --------------------------------------------------------- */
+
+.pipeline-arrow {
+  flex: 0 0 20px;
+
+  width: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  align-self: center;
+
+  color: var(--cyan);
+
+  font-size: 15px;
+
+  opacity: 0.85;
+}
+
+
+/* ---------------------------------------------------------
+   PIPELINE STATUS
+   --------------------------------------------------------- */
+
+.pipeline-status {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: 13px;
+  padding-top: 9px;
+
+  border-top: 1px solid var(--abyss-border);
+
+  color: var(--text-muted);
+
+  font-size: 8px;
+}
+
+.pipeline-status strong {
+  color: var(--green);
+
+  font-size: 8px;
+
+  letter-spacing: 0.5px;
+}
+
+.pipeline-status-dot {
+  width: 5px;
+  height: 5px;
+
+  display: inline-block;
+
+  margin-right: 5px;
+
+  border-radius: 50%;
+
+  background: var(--green);
+
+  box-shadow:
+    0 0 7px rgba(32, 217, 154, 0.65);
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   PIPELINE RESPONSIVENESS BASED ON ACTUAL PANEL WIDTH
    ========================================================= */
 
 /*
-  If later you decide that cropping is acceptable and you want
-  the image to completely fill the panel, change ONLY:
+   Desktop / laptop pipeline.
 
-      object-fit: contain;
-
-  to:
-
-      object-fit: cover;
-
-  For scientific SAR visualization, "contain" is safer.
+   This is intentionally NOT controlled by viewport width.
+   Therefore browser zoom will not accidentally turn the
+   pipeline into a giant vertical layout.
 */
+
+@container pipeline-panel (min-width: 650px) {
+
+  .pipeline {
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: stretch;
+
+    gap: 6px;
+  }
+
+  .pipeline-step {
+    flex: 1 1 0;
+
+    min-width: 0;
+  }
+
+  .pipeline-arrow {
+    flex: 0 0 20px;
+
+    transform: none;
+
+    margin: 0;
+  }
+}
+
+
+/*
+   Narrow pipeline panel.
+
+   Only stack when the pipeline itself is genuinely
+   too narrow.
+*/
+
+@container pipeline-panel (max-width: 649px) {
+
+  .pipeline {
+    flex-direction: column;
+
+    gap: 7px;
+  }
+
+  .pipeline-step {
+    width: 100%;
+  }
+
+  .pipeline-arrow {
+    width: 100%;
+
+    height: 18px;
+
+    flex: 0 0 18px;
+
+    transform: rotate(90deg);
+  }
+}
+
+
+/* =========================================================
+   IMAGE / MAP WORKSPACE FINAL FIX
+   ========================================================= */
+
+.workspace {
+  width: 100%;
+  min-width: 0;
+}
+
+.workspace-left {
+  width: 100%;
+  min-width: 0;
+}
+
+.image-workspace {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--abyss-border);
+  border-top: 0;
+
+  background: #020d14;
+}
+
+
+/* Two equal map panes */
+
+.split-view {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 0;
+}
+
+
+/* Each pane uses exactly the available workspace */
+
+.pane {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  height: clamp(
+    300px,
+    calc(100vh - 430px),
+    560px
+  );
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #020b10;
+}
+
+
+/* ---------------------------------------------------------
+   REAL IMAGE CONTAINER
+   --------------------------------------------------------- */
+
+.real-image-container {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #020b10;
+}
+
+
+/* ---------------------------------------------------------
+   RAW SATELLITE IMAGE
+   --------------------------------------------------------- */
+
+.real-sar-image {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: center center;
+
+  background: #020b10;
+}
+
+
+/* ---------------------------------------------------------
+   AI MASK
+   --------------------------------------------------------- */
+
+.real-mask-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: center center;
+
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+
+/* ---------------------------------------------------------
+   LEAFLET MAP
+   --------------------------------------------------------- */
+
+.geo-map-wrapper {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #071016;
+}
+
+.abyss-leaflet-map {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: #071016;
+}
+
+
+/* Leaflet internal container */
+
+.abyss-leaflet-map .leaflet-container,
+.abyss-leaflet-map .leaflet-map-pane {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   LEAFLET SATELLITE IMAGE
+   --------------------------------------------------------- */
+
+/*
+   DO NOT set width:100% or height:100% on the
+   Leaflet image layer.
+
+   Leaflet calculates its geographic dimensions.
+*/
+
+.abyss-leaflet-map .leaflet-image-layer {
+  opacity: 1 !important;
+}
+
+
+/* ---------------------------------------------------------
+   MAP CONTROLS
+   --------------------------------------------------------- */
+
+.custom-map-controls {
+  position: absolute;
+
+  top: 52px;
+  right: 12px;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.custom-map-controls button {
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(57, 213, 207, 0.35);
+  border-radius: 4px;
+
+  background: rgba(4, 15, 22, 0.9);
+
+  color: #b9ffff;
+
+  font-size: 18px;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.custom-map-controls button:hover {
+  background: rgba(15, 42, 49, 0.95);
+
+  border-color: rgba(57, 213, 207, 0.8);
+}
+
+
+/* ---------------------------------------------------------
+   MAP LABEL
+   --------------------------------------------------------- */
+
+.leaflet-map-label {
+  position: absolute;
+
+  left: 12px;
+  top: 12px;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  max-width: calc(100% - 70px);
+
+  padding: 6px 9px;
+
+  background: rgba(3, 13, 19, 0.9);
+
+  border: 1px solid rgba(57, 213, 207, 0.35);
+
+  color: #d9ffff;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  backdrop-filter: blur(8px);
+
+  white-space: nowrap;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ---------------------------------------------------------
+   COORDINATES
+   --------------------------------------------------------- */
+
+.leaflet-coordinate-label {
+  position: absolute;
+
+  left: 12px;
+  bottom: 12px;
+
+  z-index: 1000;
+
+  max-width: calc(100% - 24px);
+
+  padding: 5px 8px;
+
+  background: rgba(3, 13, 19, 0.88);
+
+  border: 1px solid rgba(57, 213, 207, 0.3);
+
+  color: #a7d9d8;
+
+  font-size: 9px;
+
+  font-family: monospace;
+
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   DESKTOP IMAGE HEIGHT
+   ========================================================= */
+
+@media (min-width: 901px) {
+
+  .pane {
+    height: clamp(
+      320px,
+      calc(100vh - 430px),
+      560px
+    );
+  }
+
+  .pipeline-panel {
+    padding: 16px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) and (min-width: 701px) {
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pane {
+    height: clamp(
+      300px,
+      48vw,
+      500px
+    );
+  }
+}
+
+
+/* =========================================================
+   PHONE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .split-view {
+    grid-template-columns: 1fr;
+  }
+
+  .sar-pane {
+    border-right: 0;
+
+    border-bottom: 1px solid var(--abyss-border);
+  }
+
+  .pane {
+    height: 300px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /*
+     The container query handles the pipeline itself.
+     Do NOT force .pipeline here.
+  */
+
+  .pipeline-panel {
+    padding: 12px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONE
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+  .pane {
+    height: 270px;
+  }
+
+  .pipeline-panel {
+    padding: 10px;
+  }
+
+  .pipeline-panel .panel-title,
+  .pipeline-panel h2,
+  .pipeline-panel h3 {
+    font-size: 9px;
+  }
+
+  .pipeline-panel > p,
+  .pipeline-panel .panel-description {
+    font-size: 8px;
+  }
+}
+/* =========================================================
+   ABYSS - DETECTION PIPELINE (matches DetectionPipeline JSX)
+   Append this block to OilSpillDetection.css.
+   The old .pipeline-panel / .pipeline-step rules further up
+   in your file are for the previous static-image version of
+   this component and are no longer referenced by the JSX —
+   safe to delete them, or leave them, they just won't apply.
+   ========================================================= */
+
+.detection-pipeline-panel {
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 10px;
+  padding: 16px;
+
+  border: 1px solid var(--abyss-border);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 23, 33, .98),
+      rgba(3, 15, 22, .98)
+    );
+
+  overflow: hidden;
+
+  container-type: inline-size;
+  container-name: detection-pipeline;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+
+.pipeline-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.pipeline-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--cyan);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pipeline-title-icon {
+  font-size: 13px;
+}
+
+.pipeline-description {
+  margin-top: 5px;
+
+  color: var(--text-muted);
+
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.pipeline-live {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 10px;
+
+  border: 1px solid var(--abyss-border-bright);
+
+  color: var(--text-soft);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: .6px;
+  white-space: nowrap;
+}
+
+.pipeline-live span {
+  width: 6px;
+  height: 6px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+
+  background: var(--text-muted);
+}
+
+.pipeline-live.processing {
+  border-color: var(--cyan);
+  color: var(--cyan-bright);
+}
+
+.pipeline-live.processing span {
+  background: var(--cyan);
+
+  box-shadow: 0 0 8px rgba(53, 197, 209, .8);
+
+  animation: abyss-pulse 1.1s ease-in-out infinite;
+}
+
+.pipeline-live.complete {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.pipeline-live.complete span {
+  background: var(--green);
+
+  box-shadow: 0 0 8px rgba(32, 217, 154, .8);
+}
+
+
+/* ---------------------------------------------------------
+   FLOW ROW
+   --------------------------------------------------------- */
+
+.pipeline-flow {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 6px;
+}
+
+
+/* ---------------------------------------------------------
+   CARD
+   --------------------------------------------------------- */
+
+.pipeline-card {
+  position: relative;
+
+  flex: 1 1 0;
+  min-width: 0;
+
+  padding: 10px;
+
+  border: 1px solid var(--abyss-border);
+
+  background: #04131c;
+
+  transition:
+    border-color .18s ease,
+    background .18s ease,
+    transform .18s ease;
+}
+
+.pipeline-card.waiting {
+  opacity: .55;
+}
+
+.pipeline-card.active {
+  border-color: var(--cyan);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(53, 197, 209, .12),
+      #04131c
+    );
+
+  box-shadow: 0 0 16px rgba(53, 197, 209, .12);
+}
+
+.pipeline-card.complete {
+  border-color: var(--abyss-border-bright);
+
+  background: #061a25;
+}
+
+.pipeline-card:hover {
+  transform: translateY(-1px);
+}
+
+
+/* ---------------------------------------------------------
+   CARD TOP: number + status dot
+   --------------------------------------------------------- */
+
+.pipeline-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.pipeline-number {
+  color: var(--cyan);
+
+  font-family: monospace;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pipeline-status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--text-muted);
+}
+
+.pipeline-status-dot.active {
+  background: var(--cyan);
+
+  box-shadow: 0 0 7px rgba(53, 197, 209, .8);
+
+  animation: abyss-pulse 1.1s ease-in-out infinite;
+}
+
+.pipeline-status-dot.complete {
+  background: var(--green);
+
+  box-shadow: 0 0 7px rgba(32, 217, 154, .65);
+}
+
+
+/* ---------------------------------------------------------
+   VISUAL / ICON BOX
+   --------------------------------------------------------- */
+
+.pipeline-visual {
+  position: relative;
+
+  width: 100%;
+  height: 46px;
+
+  margin-bottom: 8px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--abyss-border);
+
+  background: #020b10;
+
+  color: var(--text-muted);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  overflow: hidden;
+}
+
+.pipeline-visual.active {
+  border-color: var(--cyan);
+  color: var(--cyan-bright);
+}
+
+.pipeline-visual.complete {
+  border-color: var(--abyss-border-bright);
+  color: var(--green);
+}
+
+
+/* Animated 3x3 tile grid, shown on the "IMAGE TILING" step */
+
+.tile-grid-animation {
+  position: absolute;
+  inset: 4px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+
+  gap: 2px;
+
+  pointer-events: none;
+}
+
+.tile-grid-animation i {
+  display: block;
+
+  background: rgba(53, 197, 209, .18);
+  border: 1px solid rgba(53, 197, 209, .3);
+
+  animation: abyss-tile-flicker 1.6s ease-in-out infinite;
+}
+
+.tile-grid-animation i:nth-child(2n) {
+  animation-delay: .2s;
+}
+
+.tile-grid-animation i:nth-child(3n) {
+  animation-delay: .4s;
+}
+
+
+/* ---------------------------------------------------------
+   TEXT
+   --------------------------------------------------------- */
+
+.pipeline-card-title {
+  color: var(--text);
+
+  font-size: 8.5px;
+  font-weight: 700;
+
+  letter-spacing: .4px;
+
+  line-height: 1.3;
+}
+
+.pipeline-card-subtitle {
+  margin-top: 3px;
+
+  color: var(--text-muted);
+
+  font-size: 7px;
+  line-height: 1.35;
+}
+
+.pipeline-card-detail {
+  margin-top: 6px;
+
+  color: var(--text-soft);
+
+  font-size: 7px;
+  font-family: monospace;
+}
+
+
+/* ---------------------------------------------------------
+   PROGRESS BAR (U-Net inference step)
+   --------------------------------------------------------- */
+
+.pipeline-progress {
+  margin-top: 7px;
+}
+
+.pipeline-progress-track {
+  width: 100%;
+  height: 3px;
+
+  overflow: hidden;
+
+  background: #102c38;
+}
+
+.pipeline-progress-moving {
+  width: 40%;
+  height: 100%;
+
+  background: var(--cyan);
+
+  box-shadow: 0 0 7px rgba(53, 197, 209, .5);
+
+  animation: abyss-progress-slide 1.3s ease-in-out infinite;
+}
+
+.pipeline-progress span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--text-muted);
+
+  font-size: 6.5px;
+}
+
+
+/* ---------------------------------------------------------
+   STATUS TEXT (bottom of each card)
+   --------------------------------------------------------- */
+
+.pipeline-status-text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 8px;
+  padding-top: 7px;
+
+  border-top: 1px solid var(--abyss-border);
+
+  color: var(--text-muted);
+
+  font-size: 6.5px;
+  font-weight: 700;
+
+  letter-spacing: .5px;
+}
+
+.pipeline-status-text.active {
+  color: var(--cyan-bright);
+}
+
+.pipeline-status-text.complete {
+  color: var(--green);
+}
+
+.pulse-ring {
+  display: inline-block;
+
+  animation: abyss-pulse 1.1s ease-in-out infinite;
+}
+
+
+/* ---------------------------------------------------------
+   CONNECTOR ARROW
+   --------------------------------------------------------- */
+
+.pipeline-connector {
+  flex: 0 0 16px;
+
+  align-self: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--text-muted);
+
+  font-size: 12px;
+}
+
+.pipeline-connector.complete {
+  color: var(--cyan);
+}
+
+
+/* ---------------------------------------------------------
+   EXPLANATION STRIP
+   --------------------------------------------------------- */
+
+.pipeline-explanation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: 16px;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--abyss-border);
+}
+
+.pipeline-explanation-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.explanation-icon {
+  flex: 0 0 auto;
+
+  color: var(--cyan);
+
+  font-size: 15px;
+}
+
+.pipeline-explanation-main strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: .5px;
+}
+
+.pipeline-explanation-main span {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--text-muted);
+
+  font-size: 7.5px;
+  line-height: 1.45;
+}
+
+.pipeline-process-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  flex: 0 0 auto;
+
+  color: var(--text-soft);
+
+  font-size: 7px;
+  font-family: monospace;
+}
+
+.pipeline-process-chain b {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.pipeline-elapsed,
+.pipeline-result-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 9px;
+
+  border: 1px solid var(--abyss-border-bright);
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: .5px;
+}
+
+.pipeline-elapsed {
+  color: var(--cyan-bright);
+}
+
+.pipeline-elapsed strong {
+  font-family: monospace;
+  font-size: 9px;
+}
+
+.pipeline-result-mini {
+  color: var(--green);
+}
+
+
+/* ---------------------------------------------------------
+   ANIMATIONS
+   --------------------------------------------------------- */
+
+@keyframes abyss-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .4; transform: scale(.85); }
+}
+
+@keyframes abyss-tile-flicker {
+  0%, 100% { opacity: .3; }
+  50%      { opacity: .9; }
+}
+
+@keyframes abyss-progress-slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE — driven by the pipeline panel's own width
+   via container queries, same pattern as the rest of your
+   pipeline CSS.
+   --------------------------------------------------------- */
+
+@container detection-pipeline (max-width: 760px) {
+
+  .pipeline-flow {
+    flex-direction: column;
+  }
+
+  .pipeline-card {
+    width: 100%;
+  }
+
+  .pipeline-connector {
+    width: 100%;
+    height: 16px;
+    flex: 0 0 16px;
+
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 700px) {
+
+  .detection-pipeline-panel {
+    padding: 12px;
+  }
+
+  .pipeline-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pipeline-explanation {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
