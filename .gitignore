@@ -19,3 +19,5 @@ __pycache__/
 
 
 **/api_outputs/detections/
+
+AI_Model/oil_spilling_detection/api_outputs/
